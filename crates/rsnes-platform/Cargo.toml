@@ -1,0 +1,12 @@
+[package]
+name = "rsnes-platform"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "rsnes_platform"
+crate-type = ["rlib", "cdylib"]
+
+# 平台抽象层：cpal 音频输出
+[dependencies]
+cpal = "0.15"

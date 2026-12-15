@@ -1,0 +1,19 @@
+[package]
+name = "rsnes-ui-gpui"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "rsnes_ui_gpui"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "rsnes-emu"
+path = "src/bin/rsnes-emu.rs"
+
+# GPUI 前端（M4）：gpui-ce 线版本钉死，防止 patch 更新带来破坏性变更。
+[dependencies]
+gpui = "=0.2.2"
+image = { version = "0.25", default-features = false }
+rsnes-core = { path = "../rsnes-core" }
+rsnes-platform = { path = "../rsnes-platform" }

@@ -1,0 +1,19 @@
+[package]
+name = "rsnes-core"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "rsnes_core"
+crate-type = ["rlib", "cdylib"]
+
+# 核心层零外部依赖：本期仅依赖 std
+[dependencies]
+
+[features]
+# 临时调试：跟踪 APU 寄存器写入。
+apu_trace = []
+# 临时调试：跟踪 FDS 磁碟寄存器访问。
+fds_trace = []
+# 临时调试：JSR 指令追踪（headless 第 6 参窗口）。
+pc_trace = []

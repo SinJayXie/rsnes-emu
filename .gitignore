@@ -1,0 +1,10 @@
+/target
+rom/
+
+# ROM / BIOS 镜像
+*.nes
+*.NES
+*.fds
+*.FDS
+*.rom
+*.ROM

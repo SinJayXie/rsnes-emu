@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/rsnes-core",
+    "crates/rsnes-platform",
+    "crates/rsnes-ui-gpui",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+# 生产构建 profile（dev.md 8.2）
+[profile.release]
+panic = "abort"
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"

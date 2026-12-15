@@ -1,0 +1,8 @@
+{
+  "volume": 100,
+  "fit": "contain",
+  "p1_a": "z", "p1_b": "x", "p1_start": "enter", "p1_select": "shift",
+  "p1_up": "up", "p1_down": "down", "p1_left": "left", "p1_right": "right",
+  "p2_a": "z", "p2_b": "x", "p2_start": "enter", "p2_select": "shift",
+  "p2_up": "up", "p2_down": "down", "p2_left": "left", "p2_right": "right"
+}

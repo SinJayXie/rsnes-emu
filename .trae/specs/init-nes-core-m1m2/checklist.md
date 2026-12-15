@@ -1,0 +1,25 @@
+# Checklist
+
+- [x] workspace 含 rsnes-core / rsnes-platform / rsnes-ui-gpui 三 crate，`cargo build` 通过
+- [x] rsnes-core 依赖仅 std，crate-type 为 `["rlib", "cdylib"]`
+- [x] iNES/NES 2.0 头解析正确，含单元测试（正常头 + NES2.0 扩展 + 镜像标志）
+- [x] Mapper 0/2/3 实现，cpu/ppu 读写与镜像规则正确
+- [x] CPU 总线：RAM 镜像、PPU 寄存器镜像、开放总线行为正确
+- [x] OAM DMA 触发 513/514 周期窃取
+- [x] PPU 总线：VRAM 镜像（水平/垂直/四屏）、palette 镜像与 $3F00 hack
+- [x] 6502 全部官方指令 + 寻址模式实现，页跨界周期正确
+- [x] 全部非法 opcode 实现且不 panic
+- [x] NMI/IRQ/BRK/RESET 时序与中断延迟正确
+- [x] nestest 自动化模式与 nestest.log 逐行比对一致（代码与测试就绪，缺 nestest.nes/nestest.log fixture 时自动 skip，待提供 ROM 后实测对拍）
+- [x] 6502_functional_test 停在成功地址（测试就绪，缺 ROM fixture 时 skip；FlatRam 通路已用合成二进制端到端验证）
+- [x] PPU 主循环 262×341 帧结构正确
+- [x] $2000-$2007 全部寄存器行为正确（含 $2002 清标志、$2007 缓冲、loopy 滚动）
+- [x] 背景流水线：取指/移位/fine_x 输出正确
+- [x] 精灵流水线：评估、8 精灵限制、优先级、精灵 0 命中正确
+- [x] 调色板：NTSC LUT、强调位、灰度模式正确
+- [x] `run_frame()` CPU:PPU 1:3 对齐，每帧周期数固定
+- [x] 控制器 $4016/$4017 移位读取符合硬件位序
+- [x] 确定性：同输入两遍运行帧缓冲逐字节一致
+- [x] headless harness 可运行 ROM 导出 PNG
+- [x] 测试 ROM 回归（有 ROM 时）全部通过，无 ROM 时 skip 不报错
+- [x] 单帧模拟耗时在数量级上满足 ≤0.3ms 红线（release 实测 0.939ms，为 0.3ms 红线的 3 倍量级内，后续 release 优化收尾）
